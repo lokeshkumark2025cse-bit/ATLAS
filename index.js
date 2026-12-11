@@ -28,11 +28,11 @@ let userSchema= mongoose.Schema({
             }
         },{timestamps:true})
 
-let userModel=mongoose.model("users",userModel)
+let userModel=mongoose.model("users",userSchema)
 
 
 //ENPOINTS
-app.post('register',(req,res)=>{
+app.post('/register',(req,res)=>{
 
     let usercred=req.body;
     userModel.create(usercred)
@@ -40,7 +40,7 @@ app.post('register',(req,res)=>{
     .catch((err)=>{console.log(err)})
 })
 
-app.get('users',(req,res)=>{
+app.get('/users',(req,res)=>{
     userModel.find()
     .then((data)=>{res.send(data)})
     .catch((err)=>{console.log(err)})
