@@ -36,7 +36,9 @@ app.post('/register',(req,res)=>{
 
     let usercred=req.body;
     userModel.create(usercred)
-    .then(()=>{console.log("User Registered")})
+    .then(()=>{res.send("User Registered")
+      
+    })
     .catch((err)=>{console.log(err)})
 })
 
